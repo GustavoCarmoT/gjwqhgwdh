@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução ao JavaScript - Acionamento de Botões</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #08111f, #111827);
+            color: #fff;
+        }
+        .container { max-width: 1100px; margin: auto; }
+        h1 { text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #b9c4d4; margin-bottom: 35px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: #0f1b2d;
+            border: 1px solid #29405f;
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 390px;
+        }
+        .card h2 { font-size: 20px; margin-top: 0; }
+        .blue { border-color: #2386ff; }
+        .purple { border-color: #a855f7; }
+        .green { border-color: #22c55e; }
+        button {
+            width: 100%;
+            padding: 13px 18px;
+            margin: 12px 0;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-blue { background: #1677e8; }
+        .btn-purple { background: #8b35d6; }
+        .btn-green { background: #20a84f; }
+        button:hover { filter: brightness(1.12); }
+        .result {
+            margin-top: 18px;
+            min-height: 95px;
+            padding: 20px;
+            border: 1px solid #334a67;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #091423;
+        }
+        .avatar {
+            max-width: 100%;
+            max-height: 260px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 2px solid #8b35d6;
+        }
+        .green .avatar { border-color: #22c55e; }
+        .note {
+            color: #aebbd0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        code {
+            background: #07101d;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #91a2ba;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Introdução ao JavaScript</h1>
+    <p class="subtitle">Três formas de acionar um botão e apresentar um resultado</p>
+
+    <div class="grid">
+        <!-- SOLUÇÃO ORIGINAL:
+             O evento é associado no JavaScript com addEventListener. -->
+        <section class="card blue">
+            <h2>1. addEventListener — Texto</h2>
+            <p class="note">Solução original do código fornecido.</p>
+            <button id="meuBotao" class="btn-blue">Mostrar Mensagem</button>
+            <div id="mensagem" class="result">Aguardando ação...</div>
+            <p class="note">Executada dentro da tag <code>&lt;script&gt;</code> do HTML.</p>
+        </section>
+
+        <!-- SOLUÇÃO A:
+             O atributo onclick está diretamente no HTML.
+             A função carrega uma imagem a partir de uma URL externa. -->
+        <section class="card purple">
+            <h2>2. onclick — Imagem por URL</h2>
+            <p class="note">A função é chamada pelo atributo <code>onclick</code> do botão.</p>
+            <button class="btn-purple" onclick="mostrarAvatarURL()">Mostrar Avatar (URL)</button>
+            <div id="avatarURL" class="result">Clique para carregar o avatar externo.</div>
+            <p class="note">A imagem vem de um endereço HTTPS externo (internet).</p>
+        </section>
+
+        <!-- SOLUÇÃO B:
+             O botão também usa onclick, mas a função define o src
+             para uma imagem salva no próprio projeto. -->
+        <section class="card green">
+            <h2>3. Imagem local</h2>
+            <p class="note">O arquivo <code>avatar.jpg</code> fica junto do index.html.</p>
+            <button class="btn-green" onclick="mostrarAvatarLocal()">Mostrar Avatar (Local)</button>
+            <div id="avatarLocal" class="result">Clique para carregar o avatar local.</div>
+            <p class="note">Funciona sem depender de um endereço externo para a imagem.</p>
+        </section>
+    </div>
+
+    <footer>Projeto educacional — HTML • CSS • JavaScript</footer>
+</div>
+
+<script>
+    // ==========================================================
+    // SOLUÇÃO ORIGINAL
+    // addEventListener('click', função)
+    // Executada no JavaScript, dentro da tag <script>.
+    // ==========================================================
+    const botao = document.getElementById('meuBotao');
+    const mensagem = document.getElementById('mensagem');
+
+    botao.addEventListener('click', function() {
+        mensagem.textContent =
+            'Olá, Mundo! O JavaScript alterou esta mensagem com sucesso.';
+        console.log('O botão foi clicado e o código JS foi executado!');
+    });
+
+    // ==========================================================
+    // SOLUÇÃO A — onclick + imagem externa
+    // O onclick está no próprio HTML do botão.
+    // A função é definida dentro do JavaScript.
+    // ==========================================================
+    function mostrarAvatarURL() {
+        const area = document.getElementById('avatarURL');
+
+        // URL pública de avatar. A imagem é carregada pela internet.
+        const url = 'https://api.dicebear.com/9.x/personas/svg?seed=Gustavo&glasses=variant01';
+
+        area.innerHTML =
+            '<img class="avatar" src="' + url +
+            '" alt="Avatar carregado por URL externa">';
+    }
+
+    // ==========================================================
+    // SOLUÇÃO B — onclick + imagem local
+    // A imagem é procurada no arquivo avatar.jpg do projeto.
+    // ==========================================================
+    function mostrarAvatarLocal() {
+        const area = document.getElementById('avatarLocal');
+
+        area.innerHTML =
+            '<img class="avatar" src="avatar.jpg" alt="Avatar local criado a partir da foto">';
+    }
+</script>
+</body>
+</html>
